@@ -1,0 +1,33 @@
+name: Telegram News Alert Bot
+
+on:
+  schedule:
+    # 매 15분마다 실행 (GitHub cron — 약간 지연 가능)
+    - cron: '*/15 * * * *'
+  workflow_dispatch:  # 수동 실행도 가능
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests feedparser
+
+      - name: Run alert
+        env:
+          # Secrets (gh CLI로 등록 필요)
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MINIMAX_API_KEY: ${{ secrets.MINIMAX_API_KEY }}
+          FEED_URL: ${{ secrets.FEED_URL }}
+        run: |
+          python3 alert.py
