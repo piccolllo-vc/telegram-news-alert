@@ -2,8 +2,8 @@ name: Telegram News Alert Bot
 
 on:
   schedule:
-    # 매 15분마다 실행 (GitHub cron — 약간 지연 가능)
-    - cron: '*/15 * * * *'
+    # 매 시간 정각에 실행
+    - cron: '0 * * * *'
   workflow_dispatch:  # 수동 실행도 가능
 
 jobs:
